@@ -1,0 +1,257 @@
+/* css/maze.css */
+#screen-control {
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: #ffffff;
+    border-bottom: 2px solid #fbcfe800;
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.topbar-title h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #db2777;
+}
+
+.status-banner {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #9d4e73;
+}
+
+.control-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.control-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    padding: 18px 24px;
+    max-width: 1520px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.arena-panel {
+    background: #ffffff;
+    border: 2px solid #fbcfe8;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.1);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    color: #db2777;
+}
+
+.item-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.item-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #ffeef4;
+    border: 1.5px solid #f9a8d400;
+    color: #831843;
+}
+
+.item-pill.active,
+.item-pill.unlocked {
+    background: #10b981;
+    border-color: #059669;
+    color: #ffffff;
+}
+
+.item-pill.locked {
+    background: #e11d48;
+    border-color: #be123d00;
+    color: #ffffff;
+}
+
+/* Khung bao quanh Canvas sáng hồng phấn */
+.canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #140812;
+    border: 3px solid #f472b6;
+    border-radius: 16px;
+    padding: 8px;
+    width: 100%;
+}
+
+#mazeCanvas {
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Thanh chú thích biểu tượng: Nền hồng đậm + Chữ trắng */
+/* Thanh chú thích biểu tượng: Nền hồng đậm đồng nhất + Chữ trắng sắc nét */
+.legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #db2777, #fd8aba);
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(190, 24, 93, 0.25);
+}
+
+/* Khung Team Rescue Status */
+.rescue-panel {
+    background: #fff5f8;
+    border: 2px solid #f9a8d4;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.rescue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.rescue-header h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    color: #be185d;
+}
+
+.rescue-count {
+    font-family: 'JetBrains Mono', monospace;
+    background: #be185d;
+    color: #ffffff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* Thanh tiến độ thuần tông hồng */
+.progress-track {
+    width: 100%;
+    height: 11px;
+    background: #fbcfe8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f472b6, #db2777);
+    transition: width 0.3s ease;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+/* Thẻ từng thành viên: Nền hồng đậm đồng nhất + Chữ trắng rõ ràng */
+.member-card {
+    background: linear-gradient(135deg, #fe5be8, #f8ff8f);
+    border: 1.5px solid #9d174d00;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(190, 24, 93, 0.22);
+}
+
+.member-name {
+    color: #ffffff;
+}
+
+.member-badge {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.member-badge.waiting {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* Trạng thái đã cứu: Nền trắng tinh + Chữ hồng đậm (hết xanh lá) */
+.member-badge.rescued {
+    background: #ffffff;
+    color: #db2777;
+    border: 1.5px solid #fbcfe8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+/* Auto-hide Topbar: Tự động ẩn thanh điều khiển, chạm chuột vào mép trên mới trượt xuống */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transform: translateY(calc(-100% + 10px)); /* Chỉ chừa lại 10px viền hồng ở mép trên để nhận diện */
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.15);
+    border-bottom: 3px solid #ec4899;
+}
+
+/* Khi di chuột chạm vào thanh hoặc đang bấm chọn dropdown bên trong thì mở toàn bộ */
+.topbar:hover,
+.topbar:focus-within {
+    transform: translateY(0);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.25);
+}
+
+/* Đẩy khung nội dung chính sát lên trên vì topbar đã thu gọn */
+.control-layout {
+    padding-top: 18px !important;
+    margin-top: 0 !important;
+}
